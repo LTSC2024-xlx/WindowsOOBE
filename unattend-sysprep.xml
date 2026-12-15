@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Windows 中文版无人值守应答文件 —— sysprep 封装版
+  用途：配合 `sysprep /generalize /oobe /shutdown /unattend:unattend-sysprep.xml` 使用
+  行为：跳过 OOBE 全部页面、空密码内置 Administrator、自动登录一次、中国时区 + zh-CN 区域
+
+  相对于网络流传版本的修复点：
+  1. TimeZone 由显示名「中国标准时间」改为规范时区 ID「China Standard Time」
+  2. 用 <AdministratorPassword> 配置内置管理员，而非 LocalAccount action="add"
+     （内置 Administrator 已存在，add 会在 generalize 后的系统上冲突）
+  3. 补齐 wcm / xsi 命名空间声明，符合微软 unattend schema
+
+  警告：空密码 + 自动登录仅适用于离线测试 / 受控内网环境，切勿用于联网生产机。
+-->
+<unattend xmlns="urn:schemas-microsoft-com:unattend"
+          xmlns:wcm="http://schemas.microsoft.com/WMIConfig/2002/State"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <settings pass="oobeSystem">
+    <component name="Microsoft-Windows-Shell-Setup"
+               processorArchitecture="amd64"
+               publicKeyToken="31bf3856ad364e35"
+               language="neutral"
+               versionScope="nonSxS">
+      <TimeZone>China Standard Time</TimeZone>
+
+      <UserAccounts>
+        <!-- 配置内置 Administrator 的空密码（同时会启用该内置账户） -->
+        <AdministratorPassword>
+          <Value></Value>
+          <PlainText>true</PlainText>
+        </AdministratorPassword>
+      </UserAccounts>
+
+      <AutoLogon>
+        <Username>Administrator</Username>
+        <Password>
+          <Value></Value>
+          <PlainText>true</PlainText>
+        </Password>
+        <Enabled>true</Enabled>
+        <LogonCount>1</LogonCount>
+      </AutoLogon>
+
+      <OOBE>
+        <HideEULAPage>true</HideEULAPage>
+        <HideLocalAccountScreen>true</HideLocalAccountScreen>
+        <HideOEMRegistrationScreen>true</HideOEMRegistrationScreen>
+        <HideOnlineAccountScreens>true</HideOnlineAccountScreens>
+        <HideWirelessSetupInOOBE>true</HideWirelessSetupInOOBE>
+        <ProtectYourPC>3</ProtectYourPC>
+      </OOBE>
+    </component>
+
+    <component name="Microsoft-Windows-International-Core"
+               processorArchitecture="amd64"
+               publicKeyToken="31bf3856ad364e35"
+               language="neutral"
+               versionScope="nonSxS">
+      <InputLocale>00000804</InputLocale>
+      <SystemLocale>zh-CN</SystemLocale>
+      <UserLocale>zh-CN</UserLocale>
+      <UILanguage>zh-CN</UILanguage>
+      <UILanguageFallback>en-US</UILanguageFallback>
+    </component>
+  </settings>
+</unattend>
