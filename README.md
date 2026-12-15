@@ -1,3 +1,5 @@
+> ⚠️ 适用范围：**仅限 Windows 10 22H2 中文版（amd64）**。其他版本（Win10 其他分支 / Win11 / 非中文版）未经适配，请勿使用。
+
 # Windows 中文版无人值守应答文件
 
 一个开箱即用的 `unattend.xml`，用于 Windows（amd64，中文版）封装：跳过 OOBE 全套页面、空密码内置 Administrator、自动登录一次、锁定中国时区与 zh-CN 区域。
