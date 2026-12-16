@@ -1,16 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Windows 中文版无人值守应答文件 —— sysprep 封装版
-  用途：配合 `sysprep /generalize /oobe /shutdown /unattend:unattend-sysprep.xml` 使用
-  行为：跳过 OOBE 全部页面、空密码内置 Administrator、自动登录一次、中国时区 + zh-CN 区域
+  Windows English-edition unattended answer file - sysprep edition
+  Usage: sysprep /generalize /oobe /shutdown /unattend:unattend-sysprep.xml
+  Behavior: skip all OOBE pages, empty-password built-in Administrator,
+            single auto-logon, US Pacific time zone + en-US regional settings.
 
-  相对于网络流传版本的修复点：
-  1. TimeZone 由显示名「中国标准时间」改为规范时区 ID「China Standard Time」
-  2. 用 <AdministratorPassword> 配置内置管理员，而非 LocalAccount action="add"
-     （内置 Administrator 已存在，add 会在 generalize 后的系统上冲突）
-  3. 补齐 wcm / xsi 命名空间声明，符合微软 unattend schema
+  Time zone alternatives (edit <TimeZone> to match your region):
+    US Pacific .... Pacific Standard Time   (default)
+    US Eastern .... Eastern Standard Time
+    UK ............ GMT Standard Time
 
-  警告：空密码 + 自动登录仅适用于离线测试 / 受控内网环境，切勿用于联网生产机。
+  Fixes over the common template:
+  1. Canonical Windows time zone ID instead of a localized display name;
+     localized names may not be recognized by sysprep.
+  2. AdministratorPassword instead of LocalAccount action="add": the built-in
+     Administrator already exists, so "add" conflicts; this also enables it.
+  3. wcm / xsi namespace declarations added for schema compliance.
+
+  WARNING: Empty password + auto-logon is for offline testing / controlled
+  intranets only. Never use on an internet-facing production machine.
 -->
 <unattend xmlns="urn:schemas-microsoft-com:unattend"
           xmlns:wcm="http://schemas.microsoft.com/WMIConfig/2002/State"
@@ -21,10 +29,10 @@
                publicKeyToken="31bf3856ad364e35"
                language="neutral"
                versionScope="nonSxS">
-      <TimeZone>China Standard Time</TimeZone>
+      <TimeZone>Pacific Standard Time</TimeZone>
 
       <UserAccounts>
-        <!-- 配置内置 Administrator 的空密码（同时会启用该内置账户） -->
+        <!-- Set the built-in Administrator's empty password (also enables it) -->
         <AdministratorPassword>
           <Value></Value>
           <PlainText>true</PlainText>
@@ -56,11 +64,10 @@
                publicKeyToken="31bf3856ad364e35"
                language="neutral"
                versionScope="nonSxS">
-      <InputLocale>00000804</InputLocale>
-      <SystemLocale>zh-CN</SystemLocale>
-      <UserLocale>zh-CN</UserLocale>
-      <UILanguage>zh-CN</UILanguage>
-      <UILanguageFallback>en-US</UILanguageFallback>
+      <InputLocale>0409:00000409</InputLocale>
+      <SystemLocale>en-US</SystemLocale>
+      <UserLocale>en-US</UserLocale>
+      <UILanguage>en-US</UILanguage>
     </component>
   </settings>
 </unattend>
