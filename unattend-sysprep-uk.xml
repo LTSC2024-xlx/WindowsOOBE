@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Windows English-edition unattended answer file - sysprep edition (UK time zone)
+  Usage: sysprep /generalize /oobe /shutdown /unattend:unattend-sysprep-uk.xml
+  Behavior: skip all OOBE pages, empty-password built-in Administrator,
+            single auto-logon, UK time zone (GMT) + en-GB regional settings.
+
+  Time zone alternatives (edit <TimeZone> to match your region):
+    United Kingdom .... GMT Standard Time       (this file)
+    US Pacific ........ Pacific Standard Time   (see unattend-sysprep.xml)
+    US Eastern ........ Eastern Standard Time
+
+  Fixes over the common template:
+  1. Canonical Windows time zone ID instead of a localized display name;
+     localized names may not be recognized by sysprep.
+  2. AdministratorPassword instead of LocalAccount action="add": the built-in
+     Administrator already exists, so "add" conflicts; this also enables it.
+  3. wcm / xsi namespace declarations added for schema compliance.
+
+  WARNING: Empty password + auto-logon is for offline testing / controlled
+  intranets only. Never use on an internet-facing production machine.
+-->
+<unattend xmlns="urn:schemas-microsoft-com:unattend"
+          xmlns:wcm="http://schemas.microsoft.com/WMIConfig/2002/State"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <settings pass="oobeSystem">
+    <component name="Microsoft-Windows-Shell-Setup"
+               processorArchitecture="amd64"
+               publicKeyToken="31bf3856ad364e35"
+               language="neutral"
+               versionScope="nonSxS">
+      <TimeZone>GMT Standard Time</TimeZone>
+
+      <UserAccounts>
+        <!-- Set the built-in Administrator's empty password (also enables it) -->
+        <AdministratorPassword>
+          <Value></Value>
+          <PlainText>true</PlainText>
+        </AdministratorPassword>
+      </UserAccounts>
+
+      <AutoLogon>
+        <Username>Administrator</Username>
+        <Password>
+          <Value></Value>
+          <PlainText>true</PlainText>
+        </Password>
+        <Enabled>true</Enabled>
+        <LogonCount>1</LogonCount>
+      </AutoLogon>
+
+      <OOBE>
+        <HideEULAPage>true</HideEULAPage>
+        <HideLocalAccountScreen>true</HideLocalAccountScreen>
+        <HideOEMRegistrationScreen>true</HideOEMRegistrationScreen>
+        <HideOnlineAccountScreens>true</HideOnlineAccountScreens>
+        <HideWirelessSetupInOOBE>true</HideWirelessSetupInOOBE>
+        <ProtectYourPC>3</ProtectYourPC>
+      </OOBE>
+    </component>
+
+    <component name="Microsoft-Windows-International-Core"
+               processorArchitecture="amd64"
+               publicKeyToken="31bf3856ad364e35"
+               language="neutral"
+               versionScope="nonSxS">
+      <InputLocale>0809:00000809</InputLocale>
+      <SystemLocale>en-GB</SystemLocale>
+      <UserLocale>en-GB</UserLocale>
+      <UILanguage>en-GB</UILanguage>
+    </component>
+  </settings>
+</unattend>
