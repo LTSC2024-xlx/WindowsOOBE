@@ -45,7 +45,7 @@ sysprep /generalize /oobe /shutdown /unattend:unattend.xml
 ## Fixes over the common template
 
 1. **Time zone**: localized display name replaced with a canonical Windows time zone ID; localized names may not be recognized by sysprep.
-2. **Account**: `LocalAccount action="add"` replaced with `AdministratorPassword`. The built-in Administrator already exists, so `add` conflicts; `AdministratorPassword` also enables the built-in account.
+2. **Account**: `LocalAccount action="add"` replaced with `AdministratorPassword`. The `add` action creates a *new* account, so it is not the documented way to configure the existing built-in Administrator. The built-in account is enabled by `AutoLogon`, not by `AdministratorPassword`. The old `add` form still installs on Windows 10 22H2 (19041), but behavior on other versions is not guaranteed.
 3. **Namespaces**: added `wcm` / `xsi` declarations to match the Microsoft unattend schema.
 
 ## Security notice
@@ -54,9 +54,6 @@ Empty password + auto-logon is **only for offline testing or controlled intranet
 
 ## Validate XML syntax
 
-```bash
-python -c "import xml.etree.ElementTree as ET; [ET.parse(f) for f in ['unattend-sysprep.xml','unattend-sysprep-uk.xml','unattend-sysprep-cn.xml']]; print('OK')"
-```
 ```bash
 python -c "import xml.etree.ElementTree as ET; [ET.parse(f) for f in ['unattend-sysprep.xml','unattend-sysprep-uk.xml','unattend-sysprep-cn.xml']]; print('OK')"
 ```
