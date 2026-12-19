@@ -6,7 +6,10 @@
 
   相对于网络流传版本的修复：
   1. 时区用规范 ID（China Standard Time），显示名「中国标准时间」在部分 sysprep 中无法识别
-  2. 用 AdministratorPassword 而非 LocalAccount action="add"：内置 Administrator 已存在，add 会冲突
+  2. 用 AdministratorPassword 而非 LocalAccount action="add"：add 语义上是新建账户，
+     不是配置已存在的内置 Administrator 的文档化做法。内置账户由 AutoLogon 启用，
+     而非 AdministratorPassword。旧 add 写法在 Win10 22H2 实测仍可安装，
+     但不保证其他版本行为一致。
   3. 补齐 wcm / xsi 命名空间声明，符合微软 unattend schema
 
   警告：空密码 + 自动登录仅限离线测试 / 受控内网，切勿用于联网生产机。
@@ -23,7 +26,7 @@
       <TimeZone>China Standard Time</TimeZone>
 
       <UserAccounts>
-        <!-- 设置内置 Administrator 的空密码（同时启用该账户） -->
+        <!-- 设置内置 Administrator 的空密码（账户由 AutoLogon 启用） -->
         <AdministratorPassword>
           <Value></Value>
           <PlainText>true</PlainText>
