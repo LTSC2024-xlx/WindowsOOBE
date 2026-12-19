@@ -13,8 +13,11 @@
   Fixes over the common template:
   1. Canonical Windows time zone ID instead of a localized display name;
      localized names may not be recognized by sysprep.
-  2. AdministratorPassword instead of LocalAccount action="add": the built-in
-     Administrator already exists, so "add" conflicts; this also enables it.
+  2. AdministratorPassword instead of LocalAccount action="add": "add" creates a
+     new account, so it is not the documented way to configure the existing
+     built-in Administrator. The built-in account is enabled by AutoLogon,
+     not by AdministratorPassword. The old "add" form still installs on
+     Windows 10 22H2, but behavior on other versions is not guaranteed.
   3. wcm / xsi namespace declarations added for schema compliance.
 
   WARNING: Empty password + auto-logon is for offline testing / controlled
@@ -32,7 +35,7 @@
       <TimeZone>GMT Standard Time</TimeZone>
 
       <UserAccounts>
-        <!-- Set the built-in Administrator's empty password (also enables it) -->
+        <!-- Set the built-in Administrator's empty password (AutoLogon enables it) -->
         <AdministratorPassword>
           <Value></Value>
           <PlainText>true</PlainText>
