@@ -1,0 +1,61 @@
+Windows 10 22H2 无人值守应答文件 - 使用说明
+================================================
+
+适用范围：Windows 10 22H2（amd64）。其他版本（Win10 其他分支 / Win11）未适配，请勿使用。
+
+【包含文件】
+
+  unattend-sysprep.xml    英文版 - 美国英语(en-US) + 美国太平洋时区
+  unattend-sysprep-uk.xml 英文版 - 英国英语(en-GB) + 英国时区(GMT)
+  unattend-sysprep-cn.xml 中文版 - 简体中文(zh-CN) + 中国标准时区
+
+三个文件内容一致，仅语言和时区不同。部署时选对应地区的文件，
+重命名为 unattend.xml 后使用。
+
+【能做什么】
+
+  - 跳过 OOBE 全部页面（EULA / 本地账户 / OEM 注册 / 联网账号 / 无线设置）
+  - 设置内置 Administrator 空密码
+  - 首次自动登录一次（LogonCount=1），之后需正常登录
+  - 锁定所选地区的语言和时区
+  - 不自动下载更新（ProtectYourPC=3）
+
+【用法】
+
+  1. 根据目标地区选一个文件，复制并改名为 unattend.xml
+  2. 放到系统封装工作目录（例如 C:\sysprep\）
+  3. 以管理员身份打开命令提示符，执行：
+
+       cd /d C:\sysprep
+       sysprep /generalize /oobe /shutdown /unattend:unattend.xml
+
+  4. 封装完成后机器会自动关机，之后用镜像捕获工具（如 DISM / WIM）
+     捕获系统镜像即可。
+
+【重要提醒】
+
+  1. 空密码 + 自动登录仅限离线测试或受控内网环境。
+     联网生产机请勿使用。首次进入桌面后请立即设置密码，
+     并把 AutoLogon.Enabled 改为 false。
+
+  2. 关于 AdministratorPassword 与 AutoLogon：
+     - LocalAccount action="add" 语义上是新建账户，不是配置已存在的
+       内置 Administrator 的文档化做法（文档化做法是 AdministratorPassword）。
+     - 旧 add 写法在 Windows 10 22H2 (19041) 实测仍可正常安装，
+       但不保证其他版本行为一致。
+     - 内置 Administrator 账户由 AutoLogon 启用，而非 AdministratorPassword。
+
+  3. 时区采用 Windows 规范 ID（如 China Standard Time），
+     而非显示名（如「中国标准时间」），后者在部分 sysprep 版本无法识别。
+     如需其他时区，编辑 XML 中的 <TimeZone> 节点：
+       美国东部  Eastern Standard Time
+       英国      GMT Standard Time
+       中国      China Standard Time
+
+【校验 XML 语法】
+
+  python -c "import xml.etree.ElementTree as ET; ET.parse('unattend.xml'); print('OK')"
+
+【项目地址】
+
+  https://github.com/LTSC2024-xlx/WindowsOOBE-unattend
