@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Windows English-edition unattended answer file - sysprep edition (India time zone)
+  Usage: sysprep /generalize /oobe /shutdown /unattend:unattend-sysprep-in.xml
+  Behavior: skip all OOBE pages, empty-password built-in Administrator,
+            single auto-logon, India time zone (IST, UTC+5:30) + en-IN regional settings.
+
+  Time zone alternatives (edit <TimeZone> to match your region):
+    India .............. India Standard Time       (this file)
+    United Kingdom ..... GMT Standard Time         (see unattend-sysprep-uk.xml)
+    US Pacific ......... Pacific Standard Time     (see unattend-sysprep.xml)
+    US Eastern ......... Eastern Standard Time
+
+  Fixes over the common template:
+  1. Canonical Windows time zone ID instead of a localized display name;
+     localized names may not be recognized by sysprep.
+  2. AdministratorPassword instead of LocalAccount action="add": "add" creates a
+     new account, so it is not the documented way to configure the existing
+     built-in Administrator. The built-in account is enabled by AutoLogon,
+     not by AdministratorPassword. The old "add" form still installs on
+     Windows 10 22H2, but behavior on other versions is not guaranteed.
+  3. wcm / xsi namespace declarations added for schema compliance.
+
+  WARNING: Empty password + auto-logon is for offline testing / controlled
+  intranets only. Never use on an internet-facing production machine.
+-->
+<unattend xmlns="urn:schemas-microsoft-com:unattend"
+          xmlns:wcm="http://schemas.microsoft.com/WMIConfig/2002/State"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <settings pass="oobeSystem">
+    <component name="Microsoft-Windows-Shell-Setup"
+               processorArchitecture="amd64"
+               publicKeyToken="31bf3856ad364e35"
+               language="neutral"
+               versionScope="nonSxS">
+      <TimeZone>India Standard Time</TimeZone>
+
+      <UserAccounts>
+        <!-- Set the built-in Administrator's empty password (AutoLogon enables it) -->
+        <AdministratorPassword>
+          <Value></Value>
+          <PlainText>true</PlainText>
+        </AdministratorPassword>
+      </UserAccounts>
+
+      <AutoLogon>
+        <Username>Administrator</Username>
+        <Password>
+          <Value></Value>
+          <PlainText>true</PlainText>
+        </Password>
+        <Enabled>true</Enabled>
+        <LogonCount>1</LogonCount>
+      </AutoLogon>
+
+      <OOBE>
+        <HideEULAPage>true</HideEULAPage>
+        <HideLocalAccountScreen>true</HideLocalAccountScreen>
+        <HideOEMRegistrationScreen>true</HideOEMRegistrationScreen>
+        <HideOnlineAccountScreens>true</HideOnlineAccountScreens>
+        <HideWirelessSetupInOOBE>true</HideWirelessSetupInOOBE>
+        <ProtectYourPC>3</ProtectYourPC>
+      </OOBE>
+    </component>
+
+    <component name="Microsoft-Windows-International-Core"
+               processorArchitecture="amd64"
+               publicKeyToken="31bf3856ad364e35"
+               language="neutral"
+               versionScope="nonSxS">
+      <InputLocale>4009:00004009</InputLocale>
+      <SystemLocale>en-IN</SystemLocale>
+      <UserLocale>en-IN</UserLocale>
+      <UILanguage>en-IN</UILanguage>
+    </component>
+  </settings>
+</unattend>
