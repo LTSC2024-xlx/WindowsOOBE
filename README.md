@@ -11,8 +11,9 @@ Ready-to-use `unattend.xml` files for Windows sysprep: skip the entire OOBE, set
 | `unattend-sysprep.xml` | en-US (US English) | `Pacific Standard Time` (US Pacific, default) |
 | `unattend-sysprep-uk.xml` | en-GB (UK English) | `GMT Standard Time` (United Kingdom) |
 | `unattend-sysprep-cn.xml` | zh-CN (Simplified Chinese) | `China Standard Time` (China Standard) |
+| `unattend-sysprep-in.xml` | en-IN (Indian English) | `India Standard Time` (India, UTC+5:30) |
 
-All three share the same behavior - only the language and time zone differ. Pick the file matching your target region and rename it to `unattend.xml` when deploying.
+All four share the same behavior - only the language and time zone differ. Pick the file matching your target region and rename it to `unattend.xml` when deploying.
 
 ### Other time zones
 
@@ -24,6 +25,7 @@ To target another region, edit `<TimeZone>` in the chosen file:
 | US Eastern | `Eastern Standard Time` |
 | United Kingdom | `GMT Standard Time` |
 | China Standard | `China Standard Time` |
+| India | `India Standard Time` |
 
 ## Usage
 
@@ -55,5 +57,5 @@ Empty password + auto-logon is **only for offline testing or controlled intranet
 ## Validate XML syntax
 
 ```bash
-python -c "import xml.etree.ElementTree as ET; [ET.parse(f) for f in ['unattend-sysprep.xml','unattend-sysprep-uk.xml','unattend-sysprep-cn.xml']]; print('OK')"
+python -c "import xml.etree.ElementTree as ET; [ET.parse(f) for f in ['unattend-sysprep.xml','unattend-sysprep-uk.xml','unattend-sysprep-cn.xml','unattend-sysprep-in.xml']]; print('OK')"
 ```
